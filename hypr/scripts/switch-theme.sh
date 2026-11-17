@@ -11,12 +11,31 @@ J="$HOME/.config/hypr/themes/$T/$T.json"
 [ -f "$J" ] || { echo "tema inválido: $T" >&2; exit 1; }
 get() { jq -r "$1" "$J"; }
 
+# No boot este script roda durante o parse da config, antes do compositor estar
+# pronto: waybar/hyprpaper falhavam em silêncio e a interface não aparecia.
+# Espera (até ~20s) o Hyprland responder e ter ao menos um monitor.
+for _ in $(seq 1 100); do
+  hyprctl monitors 2>/dev/null | grep -q '^Monitor' && break
+  sleep 0.2
+done
+
+# inicia um programa e, se morrer logo após subir, tenta de novo (até 5x)
+start() {
+  n=0
+  while [ "$n" -lt 5 ]; do
+    "$@" >/dev/null 2>&1 9>&- &
+    sleep 1.5
+    pgrep -x "$(basename "$1")" >/dev/null && return 0
+    n=$((n + 1)); sleep 1
+  done
+}
+
 # wallpaper
-stop hyprpaper; hyprpaper -c "$HOME/.config/hypr/hyprpaper/$T.conf" >/dev/null 2>&1 9>&- &
+stop hyprpaper; start hyprpaper -c "$HOME/.config/hypr/hyprpaper/$T.conf"
 
 # waybar
 stop waybar
-waybar --config "$HOME/.config/waybar/$T/config" --style "$HOME/.config/waybar/$T/style.css" >/dev/null 2>&1 9>&- &
+start waybar --config "$HOME/.config/waybar/$T/config" --style "$HOME/.config/waybar/$T/style.css"
 
 # kitty (primeira linha é o include da paleta)
 if [ -f "$HOME/.config/kitty/kitty.conf" ]; then
