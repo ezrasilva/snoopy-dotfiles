@@ -46,6 +46,11 @@ fi
 # dunst (notificações e OSD de volume/brilho)
 stop dunst; dunst -conf "$HOME/.config/dunst/$T.dunstrc" >/dev/null 2>&1 9>&- &
 
+# OSD de volume/brilho: pré-inicia o daemon (idempotente) para a 1ª tecla não ter atraso
+if flock -n "${XDG_RUNTIME_DIR:-/tmp}/snoopy-osd.lock" true 2>/dev/null; then
+  setsid python3 "$HOME/.config/hypr/scripts/snoopy-osd.py" >/dev/null 2>&1 9>&- &
+fi
+
 # hyprlock (1ª linha importa as cores/wallpaper do tema)
 [ -f "$HOME/.config/hypr/hyprlock.conf" ] && sed -i "1s#.*#source = ~/.config/hypr/colors/$T.conf#" "$HOME/.config/hypr/hyprlock.conf"
 
