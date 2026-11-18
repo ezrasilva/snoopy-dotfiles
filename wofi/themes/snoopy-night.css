@@ -30,21 +30,19 @@
     border: none;
 }
 
+/* A janela do wofi fica transparente; o visual vai no #outer-box,
+   senão o raio não é aplicado de verdade e aparece um fundo quadrado atrás dos cantos. */
 window {
     margin: 0px;
-    background-color: @fg;
-    color: @bg0;
-
-	border-radius: 15px;
-
-    border-bottom-width: 5px;
-    border-bottom-color: #7d6a40;
-    border-bottom-style: solid;
+    background-color: transparent;
 }
 
 #outer-box {
     margin: 0px;
-    border-radius: 0px;
+    background-color: @fg;
+    color: @bg0;
+    border-radius: 15px;
+    box-shadow: inset 0 -5px 0 #7d6a40;
 }
 
 #input {
