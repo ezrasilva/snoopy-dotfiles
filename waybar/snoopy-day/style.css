@@ -12,23 +12,24 @@
   font-weight: bold;
 }
 
+/* A janela do layer-shell fica transparente; o visual da barra vai no box interno,
+   assim o raio é aplicado de verdade (sem quinas pretas/brancas atrás dos cantos). */
 window#waybar {
-  background-color: @fg;
+  background: transparent;
   color: @bg0;
-  transition-property: background-color;
-  transition-duration: 0.5s;
-  border-radius: 0px 0px 15px 15px;
-  transition-duration: .5s;
+}
 
-  border-bottom-width: 5px;
-  border-bottom-color: #2e2a25;
-  border-bottom-style: solid;
+window#waybar > box {
+  background-color: @fg;
+  border-radius: 22px;
+  box-shadow: inset 0 -5px 0 #2e2a25;
+  transition: background-color 0.5s;
 }
 
 #custom-launcher,
 #clock,
 #clock-date,
-#workspaces,
+#ws,
 #backlight,
 #bluetooth,
 #pulseaudio,
@@ -42,44 +43,16 @@ window#waybar {
   padding-right: 10px;
   margin-top: 7px;
   margin-bottom: 12px;
-	border-radius: 10px;
-
-  border-bottom-width: 5px;
-  border-bottom-color: @bg5;
-  border-bottom-style: solid;
-}
-
-#workspaces {
-  padding: 0px;
-}
-
-#workspaces button {
-  color: @fg;
-  padding: 0 6px;
-}
-
-#workspaces button.visible {
-  background-color: @bg4;
+  padding-bottom: 5px;
   border-radius: 10px;
-}
 
-#workspaces button.active {
-  background-color: @blue;
-  color: @bg0;
-
-	border-radius: 10px;
-
-  margin-bottom: -5px;
-
-  border-bottom-width: 5px;
-  border-bottom-color: #1c4a62;
-  border-bottom-style: solid;
+  box-shadow: inset 0 -5px 0 @bg5;
 }
 
 #custom-launcher {
   background-color: @green;
   color: @bg0;
-  border-bottom-color: #465000;
+  box-shadow: inset 0 -5px 0 #465000;
 
   margin-left: 15px;
   padding-left: 20px;
@@ -89,9 +62,118 @@ window#waybar {
 #custom-powermenu {
   background-color: @red;
   color: @bg0;
-  border-bottom-color: #9e0906;
+  box-shadow: inset 0 -5px 0 #9e0906;
 
   margin-right: 15px;
   padding-left: 20px;
   padding-right: 23px;
+}
+
+#battery.charging,
+#battery.plugged {
+  background-color: @green;
+  color: @bg0;
+  box-shadow: inset 0 -5px 0 #465000;
+}
+
+#battery.warning:not(.charging) {
+  background-color: @orange;
+  color: @bg0;
+  box-shadow: inset 0 -5px 0 #8a4a10;
+}
+
+#battery.critical:not(.charging) {
+  background-color: @red;
+  color: @bg0;
+  box-shadow: inset 0 -5px 0 #9e0906;
+  animation: blink 1s steps(2) infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    background-color: @bg0;
+    color: @red;
+  }
+}
+
+/* ---- Workspaces: pílula com botões clicáveis (custom/ws1..10) ---- */
+#ws {
+  padding: 0px 4px 5px 4px;
+}
+
+#custom-ws1,
+#custom-ws2,
+#custom-ws3,
+#custom-ws4,
+#custom-ws5,
+#custom-ws6,
+#custom-ws7,
+#custom-ws8,
+#custom-ws9,
+#custom-ws10 {
+  color: @fg;
+  min-width: 16px;
+  padding: 0px 10px;
+  margin: 5px 2px;
+  border-radius: 8px;
+  box-shadow: none;
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+#custom-ws1.empty,
+#custom-ws2.empty,
+#custom-ws3.empty,
+#custom-ws4.empty,
+#custom-ws5.empty,
+#custom-ws6.empty,
+#custom-ws7.empty,
+#custom-ws8.empty,
+#custom-ws9.empty,
+#custom-ws10.empty {
+  opacity: 0.4;
+}
+
+#custom-ws1.occupied,
+#custom-ws2.occupied,
+#custom-ws3.occupied,
+#custom-ws4.occupied,
+#custom-ws5.occupied,
+#custom-ws6.occupied,
+#custom-ws7.occupied,
+#custom-ws8.occupied,
+#custom-ws9.occupied,
+#custom-ws10.occupied {
+  opacity: 1;
+  background-color: @bg2;
+}
+
+#custom-ws1:hover,
+#custom-ws2:hover,
+#custom-ws3:hover,
+#custom-ws4:hover,
+#custom-ws5:hover,
+#custom-ws6:hover,
+#custom-ws7:hover,
+#custom-ws8:hover,
+#custom-ws9:hover,
+#custom-ws10:hover {
+  opacity: 1;
+  background-color: @bg4;
+}
+
+#custom-ws1.active,
+#custom-ws2.active,
+#custom-ws3.active,
+#custom-ws4.active,
+#custom-ws5.active,
+#custom-ws6.active,
+#custom-ws7.active,
+#custom-ws8.active,
+#custom-ws9.active,
+#custom-ws10.active {
+  opacity: 1;
+  background-color: @blue;
+  color: @bg0;
+  box-shadow: inset 0 -3px 0 #1c4a62;
 }
