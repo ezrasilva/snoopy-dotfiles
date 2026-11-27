@@ -84,6 +84,8 @@ G_CLOSE = "\U000F0156"
 
 
 def current_theme():
+    if os.environ.get("SNOOPY_THEME") in ("day", "night"):
+        return os.environ["SNOOPY_THEME"]
     try:
         s = open(os.path.expanduser("~/.config/hypr/hyprland.lua"), encoding="utf-8").read()
         return "day" if re.search(r"snoopy-(\w+)", s).group(1) == "day" else "night"
