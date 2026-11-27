@@ -153,7 +153,7 @@
       "format": "{}",
       "hide-empty-text": true,
       "max-length": 38,
-      "on-click": "playerctl play-pause",
+      "on-click": "python3 ~/.config/hypr/scripts/snoopy-media.py",
       "on-click-middle": "playerctl next",
       "on-click-right": "playerctl previous",
       "on-scroll-up": "sh ~/.config/hypr/scripts/osd.sh volume up",

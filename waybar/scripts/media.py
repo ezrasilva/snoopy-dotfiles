@@ -45,15 +45,8 @@ def main():
         label = label[:31] + "…"
 
     text = f"{icon}  {state_icon}{label}"
-    tooltip = (
-        f"<b>{title or 'Mídia'}</b>\n"
-        + (f"󰠃 {artist}\n" if artist else "")
-        + (f"󰀥 {album}\n" if album else "")
-        + f"󰓃 {player} ({'Tocando' if status == 'Playing' else 'Pausado'})\n\n"
-        + "<small>Clique esq.: Play/Pause · Meio: Próxima · Dir.: Anterior\nScroll: Volume</small>"
-    )
     cls = "paused" if status == "Paused" else "playing"
-    print(json.dumps({"text": text, "class": cls, "tooltip": tooltip}))
+    print(json.dumps({"text": text, "class": cls, "tooltip": ""}))
 
 
 if __name__ == "__main__":
