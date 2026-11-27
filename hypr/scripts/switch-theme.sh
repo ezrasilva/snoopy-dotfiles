@@ -11,11 +11,22 @@ J="$HOME/.config/hypr/themes/$T/$T.json"
 [ -f "$J" ] || { echo "tema inválido: $T" >&2; exit 1; }
 get() { jq -r "$1" "$J"; }
 
-# No boot este script roda durante o parse da config, antes do compositor estar
-# pronto: waybar/hyprpaper falhavam em silêncio e a interface não aparecia.
-# Espera (até ~20s) o Hyprland responder e ter ao menos um monitor.
-for _ in $(seq 1 100); do
-  hyprctl monitors 2>/dev/null | grep -q '^Monitor' && break
+# No boot este script roda durante o parse da config, ANTES de o Hyprland criar o socket
+# Wayland: o processo nasce sem WAYLAND_DISPLAY nem HYPRLAND_INSTANCE_SIGNATURE, então
+# hyprctl, waybar e hyprpaper falhavam (tela preta até um `hyprctl reload`, que já tem o
+# ambiente). Aqui esperamos o socket/instância aparecerem, exportamos as variáveis e só
+# então esperamos o primeiro monitor (até ~40s).
+RT="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+for _ in $(seq 1 200); do
+  if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    sig=$(ls -t "$RT/hypr" 2>/dev/null | head -1)
+    [ -n "$sig" ] && export HYPRLAND_INSTANCE_SIGNATURE="$sig"
+  fi
+  if [ -z "$WAYLAND_DISPLAY" ]; then
+    sock=$(ls "$RT"/wayland-* 2>/dev/null | grep -v '\.lock$' | head -1)
+    [ -n "$sock" ] && export WAYLAND_DISPLAY="$(basename "$sock")"
+  fi
+  [ -n "$WAYLAND_DISPLAY" ] && hyprctl monitors 2>/dev/null | grep -q '^Monitor' && break
   sleep 0.2
 done
 

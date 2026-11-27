@@ -334,6 +334,66 @@ def build_network(win):
     return pg
 
 
+# ============================================================ Celular
+def build_phone(win):
+    pg = page("Celular")
+
+    gk = group("KDE Connect", "Notificações, bateria na barra, área de transferência, mídia e arquivos pela rede Wi-Fi.")
+    kl = new_list()
+    gk.add(kl)
+    gk.set_header_suffix(button("Atualizar", lambda: refresh_phone(), "flat"))
+    pg.add(gk)
+
+    def send_file(dev_id, name):
+        dlg = Gtk.FileDialog()
+        def done(d, res):
+            try:
+                f = d.open_finish(res)
+            except GLib.Error:
+                return
+            win.toast(f"Enviando para {name}…")
+            bg(lambda: B.phone_send(dev_id, f.get_path()),
+               lambda ok: win.toast("Arquivo enviado!" if ok else "Falha ao enviar"))
+        dlg.open(win, None, done)
+
+    def refresh_phone():
+        clear(kl)
+        if not B.have("kdeconnect-cli"):
+            kl.append(action_row("KDE Connect não instalado", "Instale com: sudo pacman -S kdeconnect sshfs"))
+            return
+        kl.append(action_row("Procurando aparelhos na rede…"))
+        def done(devs):
+            clear(kl)
+            if isinstance(devs, Exception) or not devs:
+                kl.append(action_row("Nenhum celular encontrado",
+                                     "Abra o app KDE Connect no Android na mesma rede Wi-Fi"))
+                return
+            for d in devs:
+                sub = ("Conectado" + (f' · Bateria {d["battery"]}%' if d["battery"] is not None else "")) if d["connected"] else "Offline / Desconectado"
+                r = action_row(f'󰄜  {d["name"]}', sub)
+                if d["connected"]:
+                    r.add_suffix(pill("conectado", "ok"))
+                    r.add_suffix(button("󰂞 Tocar", lambda i=d["id"]: (B.phone_ring(i), win.toast("Tocando celular!"))))
+                    r.add_suffix(button("󰁦 Enviar arquivo", lambda i=d["id"], n=d["name"]: send_file(i, n), "suggested-action"))
+                else:
+                    r.add_suffix(button("Parear / Conectar", lambda i=d["id"]: (B.phone_pair(i), win.toast("Pedido enviado ao celular")), "suggested-action"))
+                kl.append(r)
+        bg(B.phone_devices, done)
+
+    gs = group("Espelhamento de Tela (scrcpy)", "Controle a tela do seu Android em uma janela no Hyprland via USB ou ADB Wi-Fi.")
+    r_scrcpy = action_row("Espelhar tela agora",
+                          "Requer Depuração USB ativada nas Opções do Desenvolvedor do Android",
+                          button("󰍹  Iniciar scrcpy",
+                                 lambda: win.toast("Iniciando espelhamento…") if B.start_scrcpy()
+                                 else win.toast("Conecte o celular via USB (ou instale o pacote scrcpy)"),
+                                 "suggested-action"))
+    gs.add(r_scrcpy)
+    pg.add(gs)
+
+    refresh_phone()
+    return pg
+
+
 # ============================================================ Entrada
 def build_input(win):
     pg = page("Entrada")
@@ -426,6 +486,7 @@ PAGES = [
     ("sound", "󰕾", "Som", build_sound),
     ("power", "󰁹", "Energia", build_power),
     ("network", "󰖩", "Rede", build_network),
+    ("phone", "󰄜", "Celular", build_phone),
     ("input", "󰌌", "Entrada", build_input),
     ("shortcuts", "󰌓", "Atalhos", build_shortcuts),
     ("about", "󰋽", "Sobre", build_about),

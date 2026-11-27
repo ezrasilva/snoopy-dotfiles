@@ -1,31 +1,29 @@
 {
   "margin-top": 8,
-  "margin-left": 120,
+  "margin-left": 36,
   "margin-bottom": 0,
-  "margin-right": 120,
-  "height": 60, 
+  "margin-right": 36,
+  "height": 60,
   "layer": "top",
   "position": "top",
-  "spacing": 15,
-  "modules-left": ["custom/launcher", "clock", "clock#date", "custom/wsd"],
+  "spacing": 10,
+  "modules-left": ["custom/launcher", "clock", "clock#date", "custom/media", "custom/wsd"],
   "modules-center": ["group/ws"],
-  "modules-right": ["backlight", "pulseaudio", "bluetooth", "network", "clock", "clock#date"],
-  "modules-center": ["group/ws"],
-  "modules-right": ["backlight", "pulseaudio", "bluetooth", "network", "battery", "custom/powermenu"],
+  "modules-right": ["tray", "custom/phone", "backlight", "pulseaudio", "bluetooth", "network", "battery", "custom/dunst", "custom/powermenu"],
 
   "group/ws": {
       "orientation": "horizontal",
       "spacing": 2,
       "modules": ["custom/ws1", "custom/ws2", "custom/ws3", "custom/ws4", "custom/ws5", "custom/ws6", "custom/ws7", "custom/ws8", "custom/ws9", "custom/ws10"]
-},
+  },
 
-"custom/wsd": {
+  "custom/wsd": {
       "exec": "python3 ~/.config/waybar/scripts/ws.py",
       "format": "",
       "hide-empty-text": true
-},
+  },
 
-"custom/ws1": {
+  "custom/ws1": {
       "exec": "~/.config/waybar/scripts/ws.sh 1",
       "return-type": "json",
       "interval": "once",
@@ -34,9 +32,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 1 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws2": {
+  "custom/ws2": {
       "exec": "~/.config/waybar/scripts/ws.sh 2",
       "return-type": "json",
       "interval": "once",
@@ -45,9 +43,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 2 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws3": {
+  "custom/ws3": {
       "exec": "~/.config/waybar/scripts/ws.sh 3",
       "return-type": "json",
       "interval": "once",
@@ -56,9 +54,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 3 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws4": {
+  "custom/ws4": {
       "exec": "~/.config/waybar/scripts/ws.sh 4",
       "return-type": "json",
       "interval": "once",
@@ -67,9 +65,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 4 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws5": {
+  "custom/ws5": {
       "exec": "~/.config/waybar/scripts/ws.sh 5",
       "return-type": "json",
       "interval": "once",
@@ -78,9 +76,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 5 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws6": {
+  "custom/ws6": {
       "exec": "~/.config/waybar/scripts/ws.sh 6",
       "return-type": "json",
       "interval": "once",
@@ -90,9 +88,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 6 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws7": {
+  "custom/ws7": {
       "exec": "~/.config/waybar/scripts/ws.sh 7",
       "return-type": "json",
       "interval": "once",
@@ -102,9 +100,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 7 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws8": {
+  "custom/ws8": {
       "exec": "~/.config/waybar/scripts/ws.sh 8",
       "return-type": "json",
       "interval": "once",
@@ -114,9 +112,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 8 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws9": {
+  "custom/ws9": {
       "exec": "~/.config/waybar/scripts/ws.sh 9",
       "return-type": "json",
       "interval": "once",
@@ -126,9 +124,9 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 9 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
+  },
 
-"custom/ws10": {
+  "custom/ws10": {
       "exec": "~/.config/waybar/scripts/ws.sh 10",
       "return-type": "json",
       "interval": "once",
@@ -138,45 +136,59 @@
       "on-click": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = 10 }))'",
       "on-scroll-up": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e-1\" }))'",
       "on-scroll-down": "hyprctl eval 'hl.dispatch(hl.dsp.focus({ workspace = \"e+1\" }))'"
-},
-  
+  },
+
   "custom/launcher": {
       "interval": "once",
       "format": "󰣇",
       "on-click": "pkill wofi || wofi --show drun --term=kitty --width=20% --height=50% --columns 1 -I -s ~/.config/wofi/themes/snoopy-night.css",
-      "tooltip": false
-    },
-
-    "backlight": {
-      "device": "nvidia_0",
-      "max-length": "4",
-      "format": "{icon}",
-      "tooltip-format": "{percent}%",
-      "format-icons": ["","","","", "", "", ""],
-      "on-click": "",
-      "on-scroll-up": "brightnessctl set 10%-",
-      "on-scroll-down": "brightnessctl set +10%"
+      "on-click-right": "~/.local/bin/snoopy-settings",
+      "tooltip-format": "Aplicativos (Clique dir.: Snoopy Settings)"
   },
 
-  "memory": {
-    "interval": 30,
-    "format": "  {}%",
-    "format-alt":" {used:0.1f}G",
-    "max-length": 10
-},
+  "custom/media": {
+      "exec": "python3 ~/.config/waybar/scripts/media.py",
+      "return-type": "json",
+      "interval": 2,
+      "format": "{}",
+      "hide-empty-text": true,
+      "max-length": 38,
+      "on-click": "playerctl play-pause",
+      "on-click-middle": "playerctl next",
+      "on-click-right": "playerctl previous",
+      "on-scroll-up": "sh ~/.config/hypr/scripts/osd.sh volume up",
+      "on-scroll-down": "sh ~/.config/hypr/scripts/osd.sh volume down"
+  },
+
+  "tray": {
+      "icon-size": 17,
+      "spacing": 8
+  },
+
+  "custom/phone": {
+      "exec": "python3 ~/.config/waybar/scripts/phone.py",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "on-click": "pkill wofi || sh ~/.config/wofi/scripts/phone-menu.sh",
+      "on-click-right": "sh ~/.config/wofi/scripts/phone-menu.sh mirror",
+      "on-click-middle": "sh ~/.config/wofi/scripts/phone-menu.sh ring"
+  },
 
   "custom/dunst": {
       "exec": "~/.config/waybar/scripts/dunst.sh",
+      "return-type": "json",
       "on-click": "dunstctl set-paused toggle",
-      "restart-interval": 1,
-      "tooltip": false
+      "on-click-right": "dunstctl history-pop",
+      "on-click-middle": "dunstctl history-clear",
+      "restart-interval": 1
   },
 
   "pulseaudio": {
       "format": "{icon} {volume}%",
       "format-bluetooth": "{icon}  {volume}%",
-      "format-bluetooth-muted": "婢  muted",
-      "format-muted": "婢 muted",
+      "format-bluetooth-muted": "󰝟 ",
+      "format-muted": "󰝟 muted",
       "format-icons": {
           "headphone": "",
           "hands-free": "",
@@ -189,10 +201,10 @@
       "on-click": "sh ~/.config/hypr/scripts/osd.sh volume mute",
       "on-click-right": "pavucontrol",
       "on-scroll-up": "sh ~/.config/hypr/scripts/osd.sh volume up",
-      "on-scroll-down": "sh ~/.config/hypr/scripts/osd.sh volume down",
+      "on-scroll-down": "sh ~/.config/hypr/scripts/osd.sh volume down"
   },
 
-"bluetooth": {
+  "bluetooth": {
       "format": "󰂯",
       "format-off": "󰂲",
       "format-disabled": "󰂲",
@@ -201,55 +213,79 @@
       "tooltip-format-connected": "{device_enumerate}",
       "tooltip-format-enumerate-connected": "{device_alias}",
       "on-click": "pkill wofi || sh ~/.config/wofi/scripts/bluetooth-menu.sh"
-},
+  },
 
-"backlight": {
+  "backlight": {
       "format": "󰃠 {percent}%",
       "on-scroll-up": "sh ~/.config/hypr/scripts/osd.sh brightness up",
       "on-scroll-down": "sh ~/.config/hypr/scripts/osd.sh brightness down"
-},
+  },
 
-"network": {
+  "network": {
       "format-wifi": " {signalStrength}%",
-      "format-ethernet": "",
-      "format-linked": " sem IP",
+      "format-ethernet": "󰈀",
+      "format-linked": "󰈀 sem IP",
       "format-disconnected": "󰤭",
       "on-click": "pkill wofi || sh ~/.config/wofi/scripts/wifi-menu.sh",
       "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
       "tooltip-format-ethernet": "Cabo · {ifname}\n{ipaddr}",
       "tooltip-format-disconnected": "Sem rede"
-},
+  },
 
-"battery": {
-    "bat": "BAT1",
-    "adapter": "ADP1",
-    "interval": 60,
-    "states": {
-        "warning": 30,
-        "critical": 15
-    },
-    "format": "{icon} {capacity}%",
-    "tooltip-format": "{timeTo}\nSaúde: {health}% · {power}W",
-    "format-warning": "{icon} {capacity}%",
-    "format-critical": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-plugged": " {capacity}%",
-    "format-alt": "{icon} {capacity}%",
-    "format-full": " 100%",
-    "format-icons": ["", "", "", "", "", "", "", "", "", ""]
-},
+  "battery": {
+      "bat": "BAT1",
+      "adapter": "ADP1",
+      "interval": 30,
+      "states": {
+          "warning": 30,
+          "critical": 15
+      },
+      "format": "{icon} {capacity}%",
+      "tooltip-format": "{timeTo}\nSaúde: {health}% · {power:.1f}W",
+      "format-warning": "{icon} {capacity}%",
+      "format-critical": "{icon} {capacity}%",
+      "format-charging": "󰂄 {capacity}%",
+      "format-plugged": " {capacity}%",
+      "format-alt": "{icon} {time}",
+      "format-full": " 100%",
+      "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  },
 
-"clock": {
-    "format": " {:%H:%M}"
-},
+  "clock": {
+      "format": " {:%H:%M}",
+      "tooltip-format": "<tt><small>{calendar}</small></tt>",
+      "calendar": {
+          "mode": "month",
+          "weeks-pos": "right",
+          "on-scroll": 1,
+          "format": {
+              "months": "<span color='#ef5b4f'><b>{}</b></span>",
+              "days": "<span color='#f5ecd7'><b>{}</b></span>",
+              "weeks": "<span color='#6aa9e8'><b>S{}</b></span>",
+              "weekdays": "<span color='#ffd35c'><b>{}</b></span>",
+              "today": "<span background='#ef5b4f' color='#1c2136'><b> {} </b></span>"
+          }
+      }
+  },
 
-"clock#date": {
-  "format": " {:%A, %B %d, %Y}"
-},
+  "clock#date": {
+      "format": " {:%a, %d %b}",
+      "tooltip-format": "<big>{:%A, %d de %B de %Y}</big>\n<tt><small>{calendar}</small></tt>",
+      "calendar": {
+          "mode": "month",
+          "on-scroll": 1,
+          "format": {
+              "months": "<span color='#ef5b4f'><b>{}</b></span>",
+              "days": "<span color='#f5ecd7'><b>{}</b></span>",
+              "weekdays": "<span color='#ffd35c'><b>{}</b></span>",
+              "today": "<span background='#ef5b4f' color='#1c2136'><b> {} </b></span>"
+          }
+      }
+  },
 
-"custom/powermenu": {
-    "format": "",
-    "on-click": "pkill wofi || sh ~/.config/wofi/scripts/powermenu.sh 'snoopy-night' '--height=17%'",
-    "tooltip": false
+  "custom/powermenu": {
+      "format": "",
+      "on-click": "pkill wofi || sh ~/.config/wofi/scripts/powermenu.sh 'snoopy-night' '--height=17%'",
+      "tooltip-format": "Menu de energia"
   }
 }

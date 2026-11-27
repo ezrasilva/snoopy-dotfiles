@@ -83,11 +83,14 @@ fi
 (( $+commands[fastfetch] )) && alias ff='fastfetch --config ~/.config/fastfetch/snoopy.jsonc'
 
 # ---- plugins opcionais (só carregam se instalados) ----
-for p in /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh; do
-  [[ -f $p ]] && { source $p; ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=$SNOOPY[grey1]"; }
+for p in /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ~/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh; do
+  [[ -f $p ]] && { source $p; ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=$SNOOPY[grey1]"; break; }
 done
-[[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && {
-  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+for p in /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
+  [[ -f $p ]] && { _snoopy_hl=$p; break; }
+done
+[[ -n $_snoopy_hl ]] && {
+  source $_snoopy_hl
   typeset -A ZSH_HIGHLIGHT_STYLES
   ZSH_HIGHLIGHT_STYLES[command]="fg=$SNOOPY[green],bold"
   ZSH_HIGHLIGHT_STYLES[builtin]="fg=$SNOOPY[green],bold"

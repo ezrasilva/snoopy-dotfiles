@@ -355,6 +355,77 @@ def bt_remove(mac):
     sh(["bluetoothctl", "remove", mac])
 
 
+# ------------------------------------------------------------------ celular
+def kdeconnect_ready():
+    if have("kdeconnect-cli"):
+        if sh(["pgrep", "-x", "kdeconnectd"])[0] != 0 and Path("/usr/lib/kdeconnectd").exists():
+            subprocess.Popen(["/usr/lib/kdeconnectd"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        return True
+    return False
+
+
+def phone_devices():
+    if not kdeconnect_ready():
+        return []
+    sh(["kdeconnect-cli", "--refresh"], timeout=3)
+    active = set(sh(["kdeconnect-cli", "-a", "--id-only"])[1].splitlines())
+    res = []
+    for line in sh(["kdeconnect-cli", "-l", "--id-name-only"])[1].splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        dev_id, name = (line.split(" ", 1) + ["Android"])[:2]
+        is_conn = dev_id in active
+        bat = None
+        if is_conn:
+            rc, out = sh([
+                "gdbus", "call", "--session", "--dest", "org.kde.kdeconnect",
+                "--object-path", f"/modules/kdeconnect/devices/{dev_id}/battery",
+                "--method", "org.freedesktop.DBus.Properties.Get",
+                "org.kde.kdeconnect.device.battery", "charge"
+            ])
+            if rc == 0:
+                m = re.search(r"(-?\d+)", out)
+                if m and int(m.group(1)) >= 0:
+                    bat = int(m.group(1))
+        res.append({"id": dev_id, "name": name, "connected": is_conn, "battery": bat})
+    return sorted(res, key=lambda d: (not d["connected"], d["name"].lower()))
+
+
+def phone_ring(dev_id):
+    return sh(["kdeconnect-cli", "-d", dev_id, "--ring"])[0] == 0
+
+
+def phone_pair(dev_id):
+    return sh(["kdeconnect-cli", "-d", dev_id, "--pair"])[0] == 0
+
+
+def phone_send(dev_id, path):
+    return sh(["kdeconnect-cli", "-d", dev_id, "--share", str(path)])[0] == 0
+
+
+def adb_devices():
+    if not have("adb"):
+        return []
+    rc, out = sh(["adb", "devices"])
+    if rc != 0:
+        return []
+    devs = []
+    for line in out.splitlines()[1:]:
+        parts = line.split()
+        if len(parts) >= 2 and parts[1] == "device":
+            devs.append(parts[0])
+    return devs
+
+
+def start_scrcpy():
+    if not have("scrcpy") or not adb_devices():
+        return False
+    subprocess.Popen(["scrcpy", "--window-title=Snoopy Phone", "--stay-awake"],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return True
+
+
 # ------------------------------------------------------------------ atalhos
 BIND_RE = re.compile(r'hl\.bind\("([^"]+)",\s*(.+)\)\s*(?:,\s*\{[^}]*\})?\s*$')
 DESC = {
@@ -368,6 +439,7 @@ FRIENDLY = [
     ('"kitty"', "Abrir terminal"), ("toggle-gaps", "Alternar espaçamentos"),
     ("freeze-screenshot", "Captura de tela (área)"), ("lock-session", "Bloquear a tela"),
     ("display-menu", "Menu de telas"), ("wifi-menu", "Menu de Wi-Fi"), ("bluetooth-menu", "Menu de Bluetooth"),
+    ("phone-menu", "Menu do Celular (KDE Connect / scrcpy)"),
     ("theme-switcher", "Trocar tema Day/Night"), ("--show drun", "Abrir o launcher"),
     ("powermenu", "Menu de energia"), ("wofi-calc", "Calculadora"), ("cliphist", "Histórico da área de transferência"),
     ("wofi-emoji", "Seletor de emoji"), ("snoopy-settings", "Abrir o Snoopy Settings"),

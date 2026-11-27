@@ -1,4 +1,4 @@
-require("themes.snoopy-day.snoopy-day")
+require("themes.snoopy-night.snoopy-night")
 -- Snoopy dotfiles (Hyprland 0.56+, Lua). A 1ª linha escolhe o tema; o theme-switcher edita ela.
 
 -- ---- AJUSTE PARA O SEU PC -------------------------------------------------
@@ -20,6 +20,9 @@ end
 
 hl.config({ misc = { disable_hyprland_logo = true } })
 
+-- Blur atrás de janelas translúcidas (ex.: kitty com background_opacity < 1)
+hl.config({ decoration = { blur = { enabled = true, size = 8, passes = 3, noise = 0.02, brightness = 0.9 } } })
+
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("GDK_BACKEND", "wayland,x11")
@@ -30,7 +33,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sh -c 'f=$HOME/.config/snoopy/hypridle.conf; if [ -f \"$f\" ]; then hypridle -c \"$f\"; else hypridle; fi'")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
+    hl.exec_cmd("sh -c '[ -x /usr/lib/kdeconnectd ] && /usr/lib/kdeconnectd'")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 24")
+    hl.exec_cmd("systemd-inhibit --what=handle-lid-switch --who=Hyprland --why=IgnorarTampaFechada sleep infinity")
 end)
 
 local scripts = "$HOME/.config/hypr/scripts"
@@ -75,11 +80,12 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl pause"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
--- Menus: telas (SUPER+P), Wi-Fi e Bluetooth também pelo teclado
+-- Menus: telas (SUPER+P), Wi-Fi, Bluetooth e Celular (SUPER+M) também pelo teclado
 local wofi = "sh $HOME/.config/wofi/scripts/"
 hl.bind("SUPER + P", hl.dsp.exec_cmd("pkill wofi || " .. wofi .. "display-menu.sh"))
 hl.bind("SUPER + N", hl.dsp.exec_cmd("pkill wofi || " .. wofi .. "wifi-menu.sh"))
 hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("pkill wofi || " .. wofi .. "bluetooth-menu.sh"))
+hl.bind("SUPER + M", hl.dsp.exec_cmd("pkill wofi || " .. wofi .. "phone-menu.sh"))
 
 -- Snoopy Settings (app GTK): janela flutuante e centralizada
 hl.window_rule({ match = { class = "^(dev.snoopy.Settings)$" }, float = true, center = true,

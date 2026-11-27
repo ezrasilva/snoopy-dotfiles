@@ -1,14 +1,8 @@
 @import "../colors/snoopy-day.css";
 
-/* margin: top right bottom left */
-/* Spacing outside the element */
-
-/* padding: top right bottom left */
-/* Spacing inside the element */
-
 * {
   font-family: JetBrainsMono Nerd Font, FontAwesome;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
 }
 
@@ -26,27 +20,58 @@ window#waybar > box {
   transition: background-color 0.5s;
 }
 
+tooltip {
+  background-color: @bg0;
+  color: @fg;
+  border: 3px solid @red;
+  border-radius: 14px;
+}
+
+tooltip label {
+  color: @fg;
+  padding: 6px;
+}
+
 #custom-launcher,
 #clock,
-#clock-date,
+#clock.date,
+#custom-media,
 #ws,
+#tray,
+#custom-phone,
 #backlight,
 #bluetooth,
 #pulseaudio,
 #network,
 #battery,
+#custom-dunst,
 #custom-powermenu {
   background-color: @bg0;
   color: @fg;
 
-  padding-left: 10px;
-  padding-right: 10px;
+  padding-left: 11px;
+  padding-right: 11px;
   margin-top: 7px;
   margin-bottom: 12px;
   padding-bottom: 5px;
   border-radius: 10px;
 
   box-shadow: inset 0 -5px 0 @bg5;
+  transition: all 0.2s ease;
+}
+
+#custom-launcher:hover,
+#clock:hover,
+#clock.date:hover,
+#custom-media:hover,
+#custom-phone:hover,
+#backlight:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#custom-dunst:hover {
+  background-color: @bg2;
 }
 
 #custom-launcher {
@@ -55,8 +80,52 @@ window#waybar > box {
   box-shadow: inset 0 -5px 0 #465000;
 
   margin-left: 15px;
-  padding-left: 20px;
-  padding-right: 21px;
+  padding-left: 18px;
+  padding-right: 19px;
+}
+
+#custom-launcher:hover {
+  background-color: @aqua;
+}
+
+#custom-media {
+  background-color: @bg_blue;
+  color: @fg;
+  box-shadow: inset 0 -5px 0 @blue;
+}
+
+#custom-media.paused {
+  background-color: @bg2;
+  color: @grey2;
+  box-shadow: inset 0 -5px 0 @bg5;
+}
+
+#custom-phone.connected {
+  background-color: @bg_green;
+  color: @fg;
+  box-shadow: inset 0 -5px 0 @green;
+}
+
+#custom-phone.charging {
+  background-color: @green;
+  color: @bg0;
+  box-shadow: inset 0 -5px 0 #465000;
+}
+
+#custom-phone.low {
+  background-color: @orange;
+  color: @bg0;
+  box-shadow: inset 0 -5px 0 #8a4a10;
+}
+
+#custom-phone.disconnected {
+  color: @grey2;
+}
+
+#custom-dunst.paused {
+  background-color: @orange;
+  color: @bg0;
+  box-shadow: inset 0 -5px 0 #8a4a10;
 }
 
 #custom-powermenu {
@@ -65,8 +134,8 @@ window#waybar > box {
   box-shadow: inset 0 -5px 0 #9e0906;
 
   margin-right: 15px;
-  padding-left: 20px;
-  padding-right: 23px;
+  padding-left: 18px;
+  padding-right: 21px;
 }
 
 #battery.charging,
