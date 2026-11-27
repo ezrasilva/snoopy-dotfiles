@@ -54,8 +54,10 @@ if [ -f "$HOME/.config/kitty/kitty.conf" ]; then
   pkill -USR1 kitty
 fi
 
-# dunst (notificações e OSD de volume/brilho)
-stop dunst; dunst -conf "$HOME/.config/dunst/$T.dunstrc" >/dev/null 2>&1 9>&- &
+# notificações: daemon próprio (snoopy-notify.py, lê o tema do hyprland.lua). O dunst fica só de reserva.
+stop dunst
+pkill -f '^python3 .*snoopy-notify\.py' 2>/dev/null; sleep 0.3
+setsid python3 "$HOME/.config/hypr/scripts/snoopy-notify.py" >/dev/null 2>&1 9>&- &
 
 # OSD de volume/brilho: pré-inicia o daemon (idempotente) para a 1ª tecla não ter atraso
 if flock -n "${XDG_RUNTIME_DIR:-/tmp}/snoopy-osd.lock" true 2>/dev/null; then

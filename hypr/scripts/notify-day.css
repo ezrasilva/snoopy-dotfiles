@@ -1,0 +1,66 @@
+/* Notificações do Snoopy (snoopy-day). Janela transparente; só o #card aparece, sempre arredondado.
+   As margens do #card precisam bater com M_L/M_R/M_T/M_B em snoopy-notify.py. */
+@import "../../wofi/colors/snoopy-day.css";
+
+* {
+  font-family: JetBrainsMono Nerd Font, FontAwesome;
+  font-weight: bold;
+}
+
+window {
+  background: transparent;
+}
+
+#card {
+  margin: 6px 14px 24px 22px;
+  padding: 14px 16px 19px 14px;
+  background-color: @fg;
+  color: @bg0;
+  border-radius: 24px;
+  box-shadow: inset 0 -5px 0 #2e2a25, 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+#card.critical { box-shadow: inset 0 -5px 0 @red, 0 8px 20px rgba(0, 0, 0, 0.38); }
+
+#chip {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 16px;
+  background-color: @bg0;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.28);
+}
+#chip.photo { box-shadow: none; background-color: transparent; }
+#glyph { font-size: 24px; padding-bottom: 3px; }
+#card.low #glyph { color: @grey1; }
+#card.normal #glyph { color: @blue; }
+#card.critical #glyph { color: @red; }
+
+#app { font-size: 11px; color: alpha(@bg0, 0.55); letter-spacing: 1px; }
+#time { font-size: 11px; color: alpha(@bg0, 0.55); }
+#summary { font-size: 15px; color: @bg0; }
+#body { font-size: 13px; font-weight: normal; color: alpha(@bg0, 0.78); }
+
+#close {
+  min-width: 0; min-height: 0; padding: 0 4px;
+  border: none; border-radius: 8px; box-shadow: none; background: none;
+  font-size: 13px; color: @bg0; opacity: 0.35;
+  transition: all 0.15s ease;
+}
+#close:hover { opacity: 1; background-color: alpha(@bg0, 0.14); }
+
+button.action {
+  min-height: 0; padding: 5px 12px 8px 12px;
+  border: none; border-radius: 12px;
+  background: alpha(@bg0, 0.12); color: @bg0; font-size: 12px;
+  box-shadow: inset 0 -3px 0 alpha(@bg0, 0.16);
+  transition: all 0.15s ease;
+}
+button.action:hover { background: alpha(@bg0, 0.24); }
+button.action:active { background: alpha(@bg0, 0.32); }
+
+progressbar trough { min-height: 10px; border-radius: 5px; background-color: alpha(@bg0, 0.2); border: none; }
+progressbar progress { min-height: 10px; border-radius: 5px; background-color: @bg0; border: none; }
+
+#timer trough { min-height: 3px; border-radius: 2px; background-color: alpha(@bg0, 0.1); }
+#timer progress { min-height: 3px; border-radius: 2px; background-color: @grey1; }
+#card.normal #timer progress { background-color: @blue; }
+#card.critical #timer progress { background-color: @red; }
