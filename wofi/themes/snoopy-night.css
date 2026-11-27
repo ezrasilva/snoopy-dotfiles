@@ -28,6 +28,8 @@
     font-size: 17px;
     border-radius: 10px;
     border: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
 }
 
 /* A janela do wofi fica transparente; o visual vai no #outer-box,
@@ -65,14 +67,14 @@ window {
 }
 
 #inner-box {
-    margin: 20px;
+    margin: 0px;
     padding: 0px;
     border-radius: 0px;
     background-color: transparent;
 }
 
 #scroll {
-    margin: 0px;
+    margin: 6px 20px 20px 20px;
     padding: 0px;
     border: none;
 }
@@ -96,3 +98,14 @@ window {
     border-bottom-color: #161a1d;
     border-bottom-style: solid;
 }
+
+/* Cor do texto explícita: sem isso o rótulo cai na cor do tema GTK (branco na seleção) e some no tema claro. */
+#entry #text, #entry label {
+    color: @bg0;
+}
+
+#entry:selected #text, #entry:selected label {
+    color: @fg;
+}
+
+#entry image { opacity: 1; }
