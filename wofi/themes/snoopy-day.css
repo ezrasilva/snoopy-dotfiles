@@ -109,3 +109,8 @@ window {
 }
 
 #entry image { opacity: 1; }
+
+#entry, #entry:selected, #entry:focus, #inner-box, #scroll, #input:focus {
+    outline: none;
+    outline-width: 0;
+}

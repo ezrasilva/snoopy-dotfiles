@@ -23,7 +23,7 @@ pick() {
 }
 
 # Texto secundário: a mesma cor do tema, só mais apagada (funciona em linha selecionada ou não, claro ou escuro)
-dim() { printf '<span alpha="55%%">%s</span>' "$1"; }
+dim() { printf '<span alpha="75%%">%s</span>' "$1"; }
 bold() { printf '<b>%s</b>' "$1"; }
 # Escapa &, < e > para uso em markup
 esc() { local s="$1"; s="${s//&/&amp;}"; s="${s//</&lt;}"; s="${s//>/&gt;}"; printf '%s' "$s"; }
