@@ -10,7 +10,7 @@ Baseado na estrutura de [MathisP75/summer-day-and-night](https://github.com/Math
 mexiam em Firefox/WebCord/Obsidian/VSCode foram removidos.
 
 ## O que tem
-`hypr/` · `waybar/` · `wofi/` · `kitty/` · `tools/gen-colors.py`
+`hypr/` · `waybar/` · `wofi/` · `kitty/` · `sddm/` · `tools/gen-colors.py`
 
 ## Dependências
 `hyprland (0.56+, config em Lua) hyprpaper waybar wofi kitty jq cliphist wl-clipboard libnotify` + fonte **JetBrainsMono Nerd Font**.
@@ -36,6 +36,46 @@ Para quem **não** usa illogical-impulse.
 ./install.sh             # symlinks em ~/.config (backup *.bak-<data>)
 ```
 ⚠️ Substitui `~/.config/hypr`. Ajuste o bloco "AJUSTE PARA O SEU PC" em `hypr/hyprland.lua` (monitor/teclado).
+
+## Tela de bloqueio e tela de login
+
+São duas telas diferentes, e cada uma instala separado:
+
+| Tela | Quando aparece | Feita com | Arquivos |
+|---|---|---|---|
+| Bloqueio | sessão travada (`SUPER+L`) | hyprlock | `hypr/hyprlock.conf`, `hypr/colors/` |
+| Login | ao ligar o PC ou sair da sessão | SDDM | `sddm/snoopy/` |
+
+Antes, salve os wallpapers em `~/Pictures/snoopy-day.png` e `~/Pictures/snoopy-night.png` (veja [Wallpapers](#wallpapers)).
+
+### Bloqueio (hyprlock)
+```sh
+sudo pacman -S hyprlock ttf-jetbrains-mono-nerd
+./install-lock.sh --dry-run
+./install-lock.sh            # copia p/ ~/.config/hypr, com backup do que existir
+hyprlock                     # testa (desbloqueie com sua senha)
+```
+- Se você usou o `install.sh` (rice completo), o bloqueio **já está instalado**.
+- No illogical-impulse (end-4), ligue também **Configurações → Interface → Use Hyprlock (instead of Quickshell)**.
+  Sem isso o `SUPER+L` abre o bloqueio do próprio shell.
+- O bloqueio vem na versão Night; para a Day, troque `snoopy-night` por `snoopy-day` na 1ª linha de `~/.config/hypr/hyprlock.conf`.
+  No rice completo o seletor de tema faz isso sozinho; no end-4, `SUPER+ALT+T` não muda o bloqueio.
+
+### Login (SDDM)
+```sh
+sudo pacman -S sddm qt6-5compat qt6-declarative imagemagick ttf-jetbrains-mono-nerd
+./install-lock.sh --sddm --dry-run
+./install-lock.sh --sddm     # pede sudo
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/snoopy   # prévia
+sudo systemctl enable sddm   # só se o SDDM ainda não for seu gerenciador de login
+```
+- O fundo vem de `~/Pictures/snoopy-day.png` e o avatar é um recorte central dele. Para escolher outras imagens:
+  `SNOOPY_BG=fundo.png SNOOPY_AVATAR=avatar.png ./install-lock.sh --sddm`.
+- O layout foi desenhado para 1920x1080; em outra resolução o desfoque atrás dos cartões pode desalinhar.
+- O cartão do sistema mostra "Arch Linux" fixo (edite `sddm/snoopy/Main.qml`).
+- Desfazer: troque `Current=` em `/etc/sddm.conf.d/theme.conf` pelo tema anterior (o backup fica ao lado).
+
+A tela de login é baseada no tema [Ronin, de mahaveergurjar](https://github.com/mahaveergurjar/sddm/tree/ronin).
 
 ## Snoopy Settings (app de configurações)
 `SUPER+,` (ou "Snoopy Settings" no launcher). GTK4 + libadwaita, com o visual do tema (Day/Night):

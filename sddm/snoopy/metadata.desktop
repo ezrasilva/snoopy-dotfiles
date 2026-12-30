@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Snoopy
+Description=Snoopy themed login (based on Ronin by mahaveergurjar)
+Author=esdras
+Copyright=(c) 2026
+Type=sddm-theme
+Version=0.1
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
