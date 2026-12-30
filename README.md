@@ -72,8 +72,46 @@ sudo systemctl enable sddm   # só se o SDDM ainda não for seu gerenciador de l
 - O fundo vem de `~/Pictures/snoopy-day.png` e o avatar é um recorte central dele. Para escolher outras imagens:
   `SNOOPY_BG=fundo.png SNOOPY_AVATAR=avatar.png ./install-lock.sh --sddm`.
 - O layout foi desenhado para 1920x1080; em outra resolução o desfoque atrás dos cartões pode desalinhar.
-- O cartão do sistema mostra "Arch Linux" fixo (edite `sddm/snoopy/Main.qml`).
+- O cartão do sistema mostra o nome e o logo da sua distro (lidos de `/etc/os-release` na instalação).
 - Desfazer: troque `Current=` em `/etc/sddm.conf.d/theme.conf` pelo tema anterior (o backup fica ao lado).
+
+### Ubuntu
+| | 24.04 | 26.04 | 26.10 |
+|---|---|---|---|
+| Login (SDDM) | não (SDDM é Qt5) | sim | deve funcionar (sem teste) |
+| Bloqueio (hyprlock) | não | numa sessão Hyprland | idem |
+| Rice completo (`install.sh`) | não | não (Hyprland 0.53, o tema exige 0.56+) | sem teste |
+
+O bloqueio não funciona no GNOME: o hyprlock precisa do Hyprland ou de compositor compatível.
+
+**Login**
+```sh
+sudo apt install git sddm imagemagick fontconfig curl xz-utils \
+  qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-templates \
+  qml6-module-qtquick-window qml6-module-qtqml-workerscript qml6-module-qt5compat-graphicaleffects
+
+# fonte dos ícones (não está no apt); em /usr/local para o login enxergar
+curl -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz
+sudo mkdir -p /usr/local/share/fonts/JetBrainsMonoNF
+sudo tar -xf JetBrainsMono.tar.xz -C /usr/local/share/fonts/JetBrainsMonoNF
+sudo fc-cache -f
+
+git clone https://github.com/ezrasilva/snoopy-dotfiles && cd snoopy-dotfiles
+# salve um wallpaper em ~/Pictures/snoopy-day.png antes do próximo passo
+./install-lock.sh --sddm
+sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/snoopy   # confira a prévia
+sudo dpkg-reconfigure sddm   # só então troque o GDM pelo SDDM
+```
+Para voltar ao GDM: `sudo dpkg-reconfigure gdm3`.
+
+**Bloqueio** (26.04+, em sessão Hyprland)
+```sh
+sudo apt install hyprland hyprlock
+./install-lock.sh
+hyprlock
+```
+Há [um relato](https://github.com/mikelward/scripts/pull/265) de que o hyprlock 0.9.2 (o do 26.04) cai alguns segundos
+depois de bloquear: teste antes de depender dele. O `SUPER+L` não vem configurado; adicione o atalho no seu Hyprland.
 
 A tela de login é baseada no tema [Ronin, de mahaveergurjar](https://github.com/mahaveergurjar/sddm/tree/ronin).
 
