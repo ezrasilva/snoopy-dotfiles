@@ -24,15 +24,34 @@ def have(cmd):
 
 
 # ------------------------------------------------------------------ tema
-def current_theme():
+II_THEME = HYPR_DIR / "custom" / "scripts" / "snoopy-theme.sh"
+II_STATE = Path(os.environ.get("XDG_STATE_HOME") or HOME / ".local" / "state") / "snoopy-theme"
+
+
+def _rice_theme():
+    """Tema na 1ª linha do hyprland.lua (rice completo); None no end-4."""
     try:
         m = re.search(r"snoopy-[a-z]+", (HYPR_DIR / "hyprland.lua").read_text().splitlines()[0])
-        return m.group(0) if m else "snoopy-night"
+        return m.group(0) if m else None
     except Exception:
+        return None
+
+
+def current_theme():
+    t = _rice_theme()
+    if t:
+        return t
+    try:
+        return "snoopy-" + II_STATE.read_text().strip()
+    except OSError:
         return "snoopy-night"
 
 
 def set_theme(name):
+    if not _rice_theme():  # end-4: nunca reescrever o hyprland.lua dele
+        if II_THEME.exists():
+            sh([str(II_THEME), name.removeprefix("snoopy-")], timeout=60)
+        return
     lua = HYPR_DIR / "hyprland.lua"
     lines = lua.read_text().split("\n")
     lines[0] = f'require("themes.{name}.{name}")'
@@ -54,7 +73,10 @@ def set_wallpaper(theme, src):
         sh(["magick", str(src), str(dst)], timeout=60)
     else:
         return False
-    sh(["sh", str(HYPR_DIR / "scripts" / "switch-theme.sh"), current_theme()])
+    if _rice_theme():
+        sh(["sh", str(HYPR_DIR / "scripts" / "switch-theme.sh"), current_theme()])
+    else:
+        set_theme(current_theme())
     return True
 
 

@@ -22,12 +22,18 @@ Opcionais: `grimblast hyprpicker` (screenshot), `papirus-icon-theme`.
 Não substitui nada seu. O shell gera as cores Material You a partir dos wallpapers do Snoopy.
 ```sh
 ./install-ii.sh --dry-run   # mostra o que faria
-./install-ii.sh             # copia 2 arquivos p/ ~/.config/hypr/custom e acrescenta 1 linha em custom/general.lua (com backup)
+./install-ii.sh             # copia os arquivos e acrescenta 1 linha em custom/general.lua (com backup)
 hyprctl reload
 ```
 - `SUPER+ALT+T` alterna **Day/Night** (ou `~/.config/hypr/custom/scripts/snoopy-theme.sh day|night`).
 - Aplica bordas vermelhas, gaps e sombra estilo tirinha (`ii/hypr/custom/snoopy.lua`).
-- Desfazer: `./install-ii.sh --uninstall`.
+- Atalhos extras: `SUPER+P` telas · `SUPER+M` celular · `SUPER+S` captura congelada · `SUPER+,` Snoopy Settings
+  (os três primeiros substituem o que o end-4 tiver nessas teclas).
+- Pacotes que eles usam: `wofi jq libnotify hyprpicker grimblast wl-clipboard python-gobject gtk4 libadwaita`;
+  para o celular, `kdeconnect scrcpy`.
+- ⚠️ **Antes de instalar**, ajuste o bloco "Seu PC" em `ii/hypr/custom/snoopy.lua`: ele vem com teclado ABNT2,
+  telas `eDP-1` + `HDMI-A-1`, escala 1 e **não suspende ao fechar a tampa**.
+- Desfazer: `./install-ii.sh --uninstall` (os menus copiados para `~/.config/wofi` ficam).
 
 ### B) Rice completo (Hyprland + Waybar + Wofi + Kitty)
 Para quem **não** usa illogical-impulse.

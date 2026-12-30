@@ -1,6 +1,15 @@
 #!/bin/bash
 # Funções comuns dos menus do wofi (Wi-Fi/rede, Bluetooth, telas).
-current_theme() { grep -o 'snoopy-[a-z]*' "$HOME/.config/hypr/hyprland.lua" 2>/dev/null | head -1; }
+# rice completo: 1ª linha do hyprland.lua; no end-4: ~/.local/state/snoopy-theme (day|night)
+current_theme() {
+  local t m
+  t=$(grep -o 'snoopy-[a-z]*' "$HOME/.config/hypr/hyprland.lua" 2>/dev/null | head -1)
+  if [ -z "$t" ]; then
+    m=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/snoopy-theme" 2>/dev/null)
+    t="snoopy-${m:-day}"
+  fi
+  echo "$t"
+}
 
 # menu <prompt> [altura] [args extras do wofi]  — lê as opções do stdin, imprime a escolhida
 menu() {

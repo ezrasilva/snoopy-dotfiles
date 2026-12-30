@@ -2,6 +2,8 @@
 # Carregado pelo ~/.zshrc, DEPOIS do ~/.p10k.zsh.
 
 # Tema atual (Day/Night) = o include da 1ª linha do kitty.conf
+# No end-4 o tema atual fica em ~/.local/state/snoopy-theme (day|night)
+[[ -r ~/.local/state/snoopy-theme ]] && : ${SNOOPY_THEME:=snoopy-$(<~/.local/state/snoopy-theme)}
 _snoopy_theme=${SNOOPY_THEME:-${$(grep -om1 'snoopy-[a-z]*' ~/.config/kitty/kitty.conf 2>/dev/null):-snoopy-night}}
 source ~/.config/zsh/colors-${_snoopy_theme}.zsh 2>/dev/null || return 0
 
